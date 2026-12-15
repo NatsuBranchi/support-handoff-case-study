@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" role="img" aria-labelledby="title description">
+<title id="title">Two customer support paths</title><desc id="description">A booking request is redirected without confirmation. A billing issue is handed to an operator with context.</desc>
+<rect width="640" height="372" rx="20" fill="#121a25"/>
+<g font-family="system-ui,Arial,sans-serif"><text x="34" y="46" font-size="28" font-weight="700" fill="#f3f7fa">Two paths, one clear next step</text>
+<text x="34" y="72" font-size="15" fill="#bbc9d8">Workflow diagram · fictional requests</text>
+<rect x="34" y="98" width="572" height="108" rx="13" fill="#1e2b3b"/><text x="56" y="128" font-size="13" font-weight="700" fill="#8fe8cd">BOOKING</text>
+<text x="56" y="158" font-size="22" font-weight="650" fill="#f3f7fa">Can I book an appointment?</text><text x="56" y="185" font-size="17" fill="#deebf3">→ External booking provider. Nothing confirmed.</text>
+<rect x="34" y="222" width="572" height="116" rx="13" fill="#1e2b3b"/><text x="56" y="252" font-size="13" font-weight="700" fill="#ffca99">HUMAN HANDOFF</text>
+<text x="56" y="282" font-size="22" font-weight="650" fill="#f3f7fa">I was charged twice.</text><text x="56" y="308" font-size="17" fill="#deebf3">→ Operator gets the billing reason and the message.</text></g></svg>

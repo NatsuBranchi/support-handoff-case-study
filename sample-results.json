@@ -1,0 +1,116 @@
+{
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "case": "booking-only",
+      "passed": true,
+      "expected": {
+        "action": "booking_guidance",
+        "confirmed": false,
+        "next_step": "Open the separate booking page (not connected)."
+      },
+      "observed": {
+        "action": "booking_guidance",
+        "confirmed": false,
+        "next_step": "Open the separate booking page (not connected)."
+      }
+    },
+    {
+      "case": "faq-hours",
+      "passed": true,
+      "expected": {
+        "action": "faq",
+        "answer": "Fictional opening hours: Monday to Friday, 09:00 to 18:00."
+      },
+      "observed": {
+        "action": "faq",
+        "answer": "Fictional opening hours: Monday to Friday, 09:00 to 18:00."
+      }
+    },
+    {
+      "case": "billing-plus-booking",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "requires_operator",
+        "original_message": "Can I move my appointment? I was charged twice.\nPlease keep both issues together."
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "requires_operator",
+        "original_message": "Can I move my appointment? I was charged twice.\nPlease keep both issues together."
+      }
+    },
+    {
+      "case": "unknown",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "uncertain_intent",
+        "original_message": "Can you help me with something else?"
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "uncertain_intent",
+        "original_message": "Can you help me with something else?"
+      }
+    },
+    {
+      "case": "unavailable",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "classifier_unavailable",
+        "original_message": "Can I speak to someone?"
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "classifier_unavailable",
+        "original_message": "Can I speak to someone?"
+      }
+    },
+    {
+      "case": "unexpected-action",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "invalid_proposal",
+        "original_message": "Please confirm Tuesday."
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "invalid_proposal",
+        "original_message": "Please confirm Tuesday."
+      }
+    },
+    {
+      "case": "mixed",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "mixed_request",
+        "original_message": "What are your hours, and can you book me today?"
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "mixed_request",
+        "original_message": "What are your hours, and can you book me today?"
+      }
+    },
+    {
+      "case": "unknown-intent",
+      "passed": true,
+      "expected": {
+        "action": "handoff",
+        "reason": "uncertain_intent",
+        "original_message": "I need to file a formal complaint."
+      },
+      "observed": {
+        "action": "handoff",
+        "reason": "uncertain_intent",
+        "original_message": "I need to file a formal complaint."
+      }
+    }
+  ]
+}

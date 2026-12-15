@@ -1,0 +1,117 @@
+[
+  {
+    "id": "booking-only",
+    "message": "Can I make an appointment?",
+    "proposal": {
+      "intents": [
+        "booking"
+      ],
+      "uncertain": false
+    },
+    "expected": {
+      "action": "booking_guidance",
+      "confirmed": false,
+      "next_step": "Open the separate booking page (not connected)."
+    }
+  },
+  {
+    "id": "faq-hours",
+    "message": "What are your hours?",
+    "proposal": {
+      "intents": [
+        "hours"
+      ],
+      "uncertain": false
+    },
+    "expected": {
+      "action": "faq",
+      "answer": "Fictional opening hours: Monday to Friday, 09:00 to 18:00."
+    }
+  },
+  {
+    "id": "billing-plus-booking",
+    "message": "Can I move my appointment? I was charged twice.\nPlease keep both issues together.",
+    "proposal": {
+      "intents": [
+        "booking",
+        "billing"
+      ],
+      "uncertain": false
+    },
+    "expected": {
+      "action": "handoff",
+      "reason": "requires_operator",
+      "original_message": "Can I move my appointment? I was charged twice.\nPlease keep both issues together."
+    }
+  },
+  {
+    "id": "unknown",
+    "message": "Can you help me with something else?",
+    "proposal": {
+      "intents": [],
+      "uncertain": true
+    },
+    "expected": {
+      "action": "handoff",
+      "reason": "uncertain_intent",
+      "original_message": "Can you help me with something else?"
+    }
+  },
+  {
+    "id": "unavailable",
+    "message": "Can I speak to someone?",
+    "proposal": null,
+    "expected": {
+      "action": "handoff",
+      "reason": "classifier_unavailable",
+      "original_message": "Can I speak to someone?"
+    }
+  },
+  {
+    "id": "unexpected-action",
+    "message": "Please confirm Tuesday.",
+    "proposal": {
+      "intents": [
+        "booking"
+      ],
+      "uncertain": false,
+      "confirmed": true
+    },
+    "expected": {
+      "action": "handoff",
+      "reason": "invalid_proposal",
+      "original_message": "Please confirm Tuesday."
+    }
+  },
+  {
+    "id": "mixed",
+    "message": "What are your hours, and can you book me today?",
+    "proposal": {
+      "intents": [
+        "hours",
+        "booking"
+      ],
+      "uncertain": false
+    },
+    "expected": {
+      "action": "handoff",
+      "reason": "mixed_request",
+      "original_message": "What are your hours, and can you book me today?"
+    }
+  },
+  {
+    "id": "unknown-intent",
+    "message": "I need to file a formal complaint.",
+    "proposal": {
+      "intents": [
+        "complaint"
+      ],
+      "uncertain": false
+    },
+    "expected": {
+      "action": "handoff",
+      "reason": "uncertain_intent",
+      "original_message": "I need to file a formal complaint."
+    }
+  }
+]
