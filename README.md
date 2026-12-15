@@ -2,7 +2,9 @@
 
 **When a support assistant cannot safely finish a request, the operator should get the original message and a reason, not a vague summary.**
 
-[Read the evaluated examples](sample-results.json) · [See the decision logic](handoff.py) · [Inspect the fixtures](cases.json)
+[Watch the 32-second walkthrough](media/support-handoff-demo.mp4) · [Read the evaluated examples](sample-results.json) · [See the decision logic](handoff.py) · [Inspect the fixtures](cases.json)
+
+The walkthrough displays the observed results from a fresh run of the public policy demo. It is an illustrated explanation, not a recording of the original inbox; no live classifier or provider was used.
 
 ## Start here: a booking request with a billing problem
 
