@@ -1,10 +1,22 @@
 # Support Handoff Case Study
 
-**When a support assistant cannot safely finish a request, the operator should get the original message and a reason, not a vague summary.**
+A reproducible Python demo of a customer support handoff policy. A booking-only request gets guidance without a confirmation. A request that combines booking and billing goes to a human with the original message intact. No live model, inbox, or booking provider is connected.
 
-[Watch the 32-second walkthrough](media/support-handoff-demo.mp4) · [Read the evaluated examples](sample-results.json) · [See the decision logic](handoff.py) · [Inspect the fixtures](cases.json)
+| Try this case | Expected behavior |
+| --- | --- |
+| Booking only | Return `booking_guidance` and `confirmed: false`. |
+| Booking and a duplicate charge | Send the entire message to a person with reason `requires_operator`. |
 
-The walkthrough displays the observed results from a fresh run of the public policy demo. It is an illustrated explanation, not a recording of the original inbox; no live classifier or provider was used.
+[Decision logic](handoff.py) · [Test cases](cases.json) · [Expected and observed results](sample-results.json) · [Tests](test_handoff.py)
+
+## Run it
+
+Requires Python 3; no dependencies, account, model, credentials or network.
+
+```sh
+python -B handoff.py
+python -B -m unittest -v
+```
 
 ## Start here: a booking request with a billing problem
 
@@ -23,15 +35,6 @@ The sample classifier proposes **booking + billing**. The policy returns **human
 | Route billing and mixed requests to a person | A plausible FAQ answer can hide the part that needs attention. | Compare the expected and observed billing-plus-booking payloads. |
 | Preserve the original request | The operator should not have to ask the customer to start over. | Exact equality on handoff, including whitespace, line breaks and long inputs. |
 | Hand off on invalid, unknown, uncertain or missing classification | It is better to create a review task than to invent a customer-facing answer. | Fixtures cover missing classifier output, unexpected fields and unknown intent. |
-
-## Run it
-
-Requires Python 3; no dependencies, account, model, credentials or network.
-
-```sh
-python -B handoff.py
-python -B -m unittest -v
-```
 
 **Verified locally:** 8/8 fixed scenarios matched the full expected response; 4 test methods passed, including validation and preservation of long messages. This is a deterministic check of the policy, not an accuracy score for an AI model.
 
